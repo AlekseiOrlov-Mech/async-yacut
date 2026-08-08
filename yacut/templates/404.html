@@ -1,0 +1,20 @@
+{% extends 'base.html' %} 
+{% block title %}404. Если тут что-то было, теперь этого тут нет.{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="row ">
+    <div class="col-sm">
+    </div>
+    <div class="col-sm">
+      <p class="text-center">
+      <h5 class="text-center">Если тут что-то было, теперь этого тут нет.</h5>
+      </p>
+      <p>
+        <a href="{{ url_for('index_view') }}">Вернуться на главную</a>
+      </p>
+    </div>
+    <div class="col-sm">
+    </div>
+  </div>
+</div>
+{% endblock %}
