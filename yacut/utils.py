@@ -1,10 +1,21 @@
 import random
 import string
 
+from .models import URLMap
+
 
 def generate_random_id():
     symbols = string.ascii_uppercase + string.ascii_lowercase + string.digits
-    return ''.join(random.choices(symbols, k=6))
+    custom_id = ''
+    attempts = 0
+    while True:
+        custom_id = ''.join(random.choices(symbols, k=6))
+        if validation_id(custom_id, URLMap):
+            return custom_id
+        attempts += 1
+        if attempts > 1000:
+            raise RuntimeError("Не удалось сгенерировать уникальный"
+                               " идентификатор за 1000 попыток")
 
 
 def validation_id(custom_id, model):

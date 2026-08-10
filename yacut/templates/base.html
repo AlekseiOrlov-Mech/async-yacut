@@ -8,12 +8,12 @@
     <link rel="icon" type="image/png" sizes="32x32" href="img/fav/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="img/fav/favicon-16x16.png">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}" />
-    <title>YaCut - укоротитель ссылок</title>
+    <title>{% block title %}YaCut — сервис сокращения ссылок{% endblock %}</title>
   </head>
 
   <body>
-    {% include "header.html" %}
+    {% include "includes/header.html" %}
     {% block content %}{% endblock content %}
-    {% include "footer.html" %}
+    {% include "includes/footer.html" %}
   </body>
 </html>

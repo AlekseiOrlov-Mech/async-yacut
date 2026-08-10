@@ -22,10 +22,8 @@ async def upload_files_view():
             )
             db.session.add(file)
             db.session.commit()
-            while True:
-                custom_id = generate_random_id()
-                if validation_id(custom_id, URLMap):
-                    break
+            custom_id = generate_random_id()
+
             full_short_link = host + custom_id
             link = URLMap(
                 original=link,
@@ -47,10 +45,7 @@ def index_view():
     if form.validate_on_submit():
         custom_id = form.custom_id.data
         if not custom_id:
-            while True:
-                custom_id = generate_random_id()
-                if validation_id(custom_id, URLMap):
-                    break
+            custom_id = generate_random_id()
         else:
             if not validation_id(custom_id, URLMap):
                 flash('Предложенный вариант короткой ссылки уже существует.')
