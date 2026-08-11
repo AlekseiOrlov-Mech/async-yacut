@@ -3,6 +3,8 @@ from flask_wtf.file import FileRequired, MultipleFileField
 from wtforms import StringField, SubmitField
 from wtforms.validators import DataRequired, Length, Optional
 
+from . import MAX_LENGTH_CUSTOM_ID
+
 
 class LinkForm(FlaskForm):
     original_link = StringField(
@@ -13,9 +15,9 @@ class LinkForm(FlaskForm):
     custom_id = StringField(
         validators=[
             Optional(),
-            Length(max=16,
+            Length(max=MAX_LENGTH_CUSTOM_ID,
                    message='Длина идентификатора '
-                   'не должна превышать 16 символов')
+                   f'не должна превышать {MAX_LENGTH_CUSTOM_ID} символов')
         ]
     )
     submit = SubmitField('Создать')

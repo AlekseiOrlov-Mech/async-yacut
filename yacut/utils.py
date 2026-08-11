@@ -1,6 +1,7 @@
 import random
 import string
 
+from . import MAX_ATTEMPTS_FOR_ID
 from .models import URLMap
 
 
@@ -13,7 +14,7 @@ def generate_random_id():
         if validation_id(custom_id, URLMap):
             return custom_id
         attempts += 1
-        if attempts > 1000:
+        if attempts > MAX_ATTEMPTS_FOR_ID:
             raise RuntimeError("Не удалось сгенерировать уникальный"
                                " идентификатор за 1000 попыток")
 

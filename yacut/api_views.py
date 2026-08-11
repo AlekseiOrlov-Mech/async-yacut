@@ -3,12 +3,10 @@ from http import HTTPStatus
 
 from flask import jsonify, request
 
-from . import app, db
+from . import app, db, MAX_LENGTH_CUSTOM_ID
 from .error_handlers import InvalidAPIUsage
 from .models import URLMap
 from .utils import generate_random_id, validation_id
-
-MAX_LENGTH_CUSTOM_ID = 16
 
 
 @app.route('/api/id/', methods=['GET', 'POST'])
